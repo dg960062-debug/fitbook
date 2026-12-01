@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Error {{ status_code }} — FitBook{% endblock %}
+
+{% block content %}
+<div class="max-w-lg mx-auto bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
+  <span class="inline-flex items-center justify-center h-12 w-12 rounded-full bg-rose-100 text-rose-600 font-bold text-lg mb-4">
+    {{ status_code }}
+  </span>
+  <h1 class="text-xl font-bold text-slate-900">No se pudo completar la solicitud</h1>
+  <p class="mt-2 text-sm text-slate-600">{{ detail }}</p>
+  <a href="/" class="mt-6 inline-block px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+    Volver al catálogo
+  </a>
+</div>
+{% endblock %}

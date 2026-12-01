@@ -1,0 +1,11 @@
+{% if classes %}
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for item in classes %}
+      {% include "partials/class_card.html" %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="bg-white rounded-xl border border-slate-200 p-10 text-center text-slate-500">
+    No hay clases programadas para esta sede en este momento.
+  </div>
+{% endif %}

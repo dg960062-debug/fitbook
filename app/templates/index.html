@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}FitBook — Catálogo de Clases{% endblock %}
+
+{% block content %}
+<section class="mb-8">
+  <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-6 sm:p-8 text-white shadow-md">
+    <div class="max-w-2xl">
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Reserva tu clase en menos de 3 clics</h1>
+      <p class="mt-2 text-indigo-100 text-sm sm:text-base">
+        Elige tu sede FitBook, consulta las plazas libres en tiempo real y confirma tu asistencia al instante.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="mb-6">
+  <div class="flex flex-wrap items-center gap-2">
+    <a
+      href="/"
+      hx-get="/"
+      hx-target="#class-list"
+      hx-push-url="true"
+      class="px-4 py-2 rounded-full text-sm font-medium border transition-colors {% if selected_gym_id is none %}bg-indigo-600 text-white border-indigo-600 shadow-sm{% else %}bg-white text-slate-700 border-slate-300 hover:bg-slate-100{% endif %}"
+    >
+      Todas las sedes
+    </a>
+    {% for gym in gyms %}
+      <a
+        href="/?gym_id={{ gym.id }}"
+        hx-get="/?gym_id={{ gym.id }}"
+        hx-target="#class-list"
+        hx-push-url="true"
+        class="px-4 py-2 rounded-full text-sm font-medium border transition-colors {% if selected_gym_id == gym.id %}bg-indigo-600 text-white border-indigo-600 shadow-sm{% else %}bg-white text-slate-700 border-slate-300 hover:bg-slate-100{% endif %}"
+      >
+        {{ gym.name }}
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="class-list">
+  {% include "partials/class_list.html" %}
+</section>
+{% endblock %}

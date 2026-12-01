@@ -1,0 +1,36 @@
+<div class="bg-white rounded-2xl border border-indigo-200 p-6 shadow-sm">
+  <div class="flex items-center justify-between mb-4">
+    <div>
+      <h3 class="text-lg font-bold text-slate-900">Asistentes — {{ fitness_class.title }}</h3>
+      <p class="text-xs text-slate-500">{{ fitness_class.starts_at | datetime_es }} UTC &bull; Monitor: {{ fitness_class.instructor }}</p>
+    </div>
+    <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">
+      {{ attendees | length }} / {{ fitness_class.max_capacity }} inscritos
+    </span>
+  </div>
+
+  {% if attendees %}
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-slate-200 text-sm">
+        <thead class="bg-slate-50 text-xs uppercase text-slate-500">
+          <tr>
+            <th class="px-4 py-2 text-left">Nombre</th>
+            <th class="px-4 py-2 text-left">Correo</th>
+            <th class="px-4 py-2 text-left">Fecha de reserva (UTC)</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+          {% for attendee in attendees %}
+            <tr>
+              <td class="px-4 py-2 font-medium text-slate-800">{{ attendee.full_name }}</td>
+              <td class="px-4 py-2 text-slate-600">{{ attendee.email }}</td>
+              <td class="px-4 py-2 text-slate-500 text-xs">{{ attendee.booked_at | datetime_es }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="text-sm text-slate-500">Todavía no hay reservas para esta clase.</p>
+  {% endif %}
+</div>

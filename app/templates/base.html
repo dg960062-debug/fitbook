@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-slate-50">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}FitBook — Reservas de Gimnasio{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body class="min-h-full flex flex-col text-slate-800 antialiased">
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="/" class="flex items-center gap-2 font-bold text-xl tracking-tight text-indigo-600">
+          <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white text-sm font-extrabold">FB</span>
+          <span>FitBook</span>
+        </a>
+        <div class="hidden sm:flex items-center gap-4 text-sm font-medium">
+          <a href="/" class="text-slate-600 hover:text-indigo-600 transition-colors">Clases</a>
+          {% if current_user %}
+            <a href="/my-bookings" class="text-slate-600 hover:text-indigo-600 transition-colors">Mis Reservas</a>
+            {% if current_user.role == "admin" %}
+              <a href="/admin" class="text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-md hover:bg-amber-100 transition-colors">
+                Panel Admin
+              </a>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3 text-sm">
+        {% if current_user %}
+          <span class="hidden md:inline text-slate-600">
+            Hola, <strong class="text-slate-900">{{ current_user.full_name }}</strong>
+          </span>
+          <form method="post" action="/logout" class="inline">
+            <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium transition-colors">
+              Cerrar sesión
+            </button>
+          </form>
+        {% else %}
+          <a href="/login" class="px-3 py-1.5 rounded-lg text-slate-700 hover:bg-slate-100 font-medium transition-colors">
+            Entrar
+          </a>
+          <a href="/register" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 font-medium shadow-sm transition-colors">
+            Crear cuenta
+          </a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>FitBook &copy; 2026 — Cadena de 5 gimnasios</span>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-mono">
+        <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+        Instancia: {{ instance_name }}
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    // Permitir que HTMX intercambie el fragmento de tarjeta cuando el servidor responde 409 Conflict
+    document.body.addEventListener("htmx:beforeSwap", function (evt) {
+      if (evt.detail.xhr.status === 409) {
+        evt.detail.shouldSwap = true;
+        evt.detail.isError = false;
+      }
+    });
+  </script>
+</body>
+</html>
